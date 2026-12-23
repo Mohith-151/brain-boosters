@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Brain Activation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar" aria-label="Session status">
+      <div class="topbar-left">
+        <button type="button" class="brand-home-btn" id="brandHomeBtn" title="Back to Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="phase-label" id="phaseLabel">Morning</span>
+        </button>
+        <div class="phase-dots" id="phaseDots" aria-hidden="true">
+          <span class="phase-dot" data-phase="schulte"></span>
+          <span class="phase-dot" data-phase="math"></span>
+          <span class="phase-dot" data-phase="stroop"></span>
+        </div>
+      </div>
+
+      <div class="topbar-timer" id="topbarTimerWrap" aria-live="polite">
+        <span class="timer-value" id="globalTimer">Ready</span>
+        <span class="timer-sub" id="globalTimerSub"></span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="streak-pill" title="Current daily streak">
+          <svg class="flame-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 22c3.5 0 6.3-2.6 6.3-6 0-2.9-1.5-5.3-3-7.6-.8-1.2-1.6-2.4-2.1-3.8-.1-.3-.5-.4-.7-.1-.8 1.2-1.9 2.3-3.1 3.4C7.4 9.7 5.7 11.8 5.7 15.1 5.7 19 8.5 22 12 22zm0-2.2c-1.8 0-3.2-1.4-3.2-3.2 0-1.3.7-2.2 1.6-3 .6-.6 1.2-1.2 1.6-2 .5.9 1.2 1.6 1.7 2.3.8 1 1.5 1.7 1.5 2.7 0 1.8-1.4 3.2-3.2 3.2z"></path>
+          </svg>
+          <span id="topbarStreak">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <!-- 0. GOOGLE SIGN-IN -->
+      <section class="stage stage-auth" id="stage-auth" aria-label="Sign in">
+        <div class="auth-card">
+          <span class="auth-sun" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path><path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <p class="eyebrow eyebrow-tight">MORNING BRAIN ACTIVATION</p>
+          <h1 class="auth-title">Sign in to start</h1>
+          <p class="auth-sub">Your streak, daily graphs, and boosters stay private to your Google account.</p>
+
+          <button type="button" class="google-btn" id="googleSignInBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span id="googleSignInLabel">Continue with Google</span>
+          </button>
+
+          <p class="auth-error" id="authErrorMsg" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 1. HOME / LAUNCHER (No auto-start; Big Start + Side Settings & Graphs) -->
+      <section class="stage stage-home" id="stage-home" aria-label="Home">
+        <p class="eyebrow" id="todayDateLabel">TODAY</p>
+
+        <div class="home-streak">
+          <span class="home-streak-num" id="homeStreakNumber">0</span>
+          <span class="home-streak-label">DAY STREAK</span>
+          <p class="streak-note" id="homeStreakNote">Ready · connecting…</p>
+        </div>
+
+        <div class="home-launcher">
+          <button type="button" class="side-icon-btn" id="openSettingsBtn" aria-label="Open Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </button>
+
+          <button type="button" class="big-start-btn" id="startWarmupBtn">
+            <span class="big-start-title">Start</span>
+            <span class="big-start-sub" id="startBtnSub">3 games</span>
+          </button>
+
+          <button type="button" class="side-icon-btn" id="openGraphsBtn" aria-label="Open Graphs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <span>Graphs</span>
+          </button>
+        </div>
+
+        <ol class="flow-strip" aria-label="Main sequence">
+          <li class="flow-step"><span>1</span> Schulte 5×5</li>
+          <li class="flow-sep" aria-hidden="true">→</li>
+          <li class="flow-step"><span>2</span> Math 90s</li>
+          <li class="flow-sep" aria-hidden="true">→</li>
+          <li class="flow-step"><span>3</span> Stroop 60s <em class="mode-tag" id="homeStroopTag">Dual</em></li>
+        </ol>
+
+        <p class="unlock-hint" id="boostersLockedHint">
+          Complete today's main 3 games once to unlock side boosters.
+        </p>
+
+        <!-- Unlocked only after today's main 3 games are completed once -->
+        <div class="boosters-section" id="boostersSection" hidden>
+          <div class="boosters-head">
+            <span class="eyebrow-inline">SIDE BOOSTERS UNLOCKED</span>
+            <span class="boosters-note">Run #1 counts daily · extras today only</span>
+          </div>
+          <div class="boosters-grid">
+            <button type="button" class="booster-card" data-booster="reaction">
+              <div class="booster-top">
+                <span class="booster-title">Reaction Reflex</span>
+                <span class="booster-pill" id="boosterCountReaction">0 today</span>
+              </div>
+              <span class="booster-desc">8 rounds · avg ms</span>
+            </button>
+            <button type="button" class="booster-card" data-booster="chimp">
+              <div class="booster-top">
+                <span class="booster-title">Chimp Memory</span>
+                <span class="booster-pill" id="boosterCountChimp">0 today</span>
+              </div>
+              <span class="booster-desc">4×4 spatial span</span>
+            </button>
+            <button type="button" class="booster-card" data-booster="nback">
+              <div class="booster-top">
+                <span class="booster-title">N-Back Focus</span>
+                <span class="booster-pill" id="boosterCountNback">0 today</span>
+              </div>
+              <span class="booster-desc">2-back · 24 trials</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSITION INTERSTITIAL -->
+      <section class="stage stage-transition" id="stage-transition" aria-live="polite">
+        <p class="eyebrow" id="transDoneLabel">GAME 1 COMPLETE</p>
+        <div class="trans-metric" id="transMetric">42.3s</div>
+        <p class="trans-sub" id="transSub">Moving to next game</p>
+        <div class="trans-next">
+          <span id="transNextLabel">Next: Math Sprint · 90s</span>
+          <div class="trans-bar">
+            <div class="trans-bar-fill" id="transBarFill"></div>
+          </div>
+        </div>
+        <p class="trans-hint" id="transHint">Hands ready</p>
+      </section>
+
+      <!-- 2. GAME 1: SCHULTE TABLE 5x5 -->
+      <section class="stage stage-schulte" id="stage-schulte" aria-label="Schulte Table 5 by 5">
+        <div class="game-hud">
+          <div class="hud-primary">
+            <span class="hud-caption">FIND</span>
+            <span class="target-number" id="schulteTarget">1</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">PROGRESS</span>
+            <span class="hud-value" id="schulteProgress">0 / 25</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">BEST</span>
+            <span class="hud-value" id="schulteBest">—</span>
+          </div>
+        </div>
+
+        <div class="schulte-wrap">
+          <div class="progress-rail" aria-hidden="true">
+            <div class="progress-rail-fill" id="schulteTimeRail"></div>
+          </div>
+          <div class="schulte-grid" id="schulteGrid" role="grid" aria-label="Numbers 1 to 25"></div>
+        </div>
+
+        <p class="game-tip">Tap 1 → 25 in order · keep eyes near the center</p>
+      </section>
+
+      <!-- 3. GAME 2: MATH SPRINT 90s -->
+      <section class="stage stage-math" id="stage-math" aria-label="Math Sprint">
+        <div class="game-hud">
+          <div class="hud-primary">
+            <span class="hud-caption">STREAK</span>
+            <span class="hud-streak" id="mathStreak">0</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">SOLVED</span>
+            <span class="hud-value" id="mathSolved">0</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">BEST</span>
+            <span class="hud-value" id="mathBest">—</span>
+          </div>
+        </div>
+
+        <div class="math-card" id="mathCard">
+          <div class="progress-rail rail-inside" aria-hidden="true">
+            <div class="progress-rail-fill" id="mathTimeRail"></div>
+          </div>
+          <div class="math-equation" aria-live="polite">
+            <span id="mathOperandA">7</span>
+            <span class="math-op" id="mathOp">+</span>
+            <span id="mathOperandB">5</span>
+            <span class="math-eq">=</span>
+            <span class="math-input-slot" id="mathInputSlot" aria-label="Your answer"></span>
+          </div>
+          <div class="math-feedback" id="mathFeedback" aria-live="polite"></div>
+        </div>
+
+        <p class="game-tip">
+          Keyboard only: type digits <kbd>0–9</kbd> · <kbd>Backspace</kbd> to edit · auto-advances
+        </p>
+      </section>
+
+      <!-- 4. GAME 3: STROOP 60s (DUAL HAND + VOICE) -->
+      <section class="stage stage-stroop" id="stage-stroop" aria-label="Stroop Color Test">
+        <div class="game-hud hud-stroop">
+          <div class="hud-primary">
+            <span class="hud-caption">SCORE</span>
+            <span class="hud-streak" id="stroopScore">0</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">HAND ACC</span>
+            <span class="hud-value" id="stroopHandAcc">—</span>
+          </div>
+          <div class="hud-secondary">
+            <span class="hud-caption">VOICE ACC</span>
+            <span class="hud-value" id="stroopVoiceAcc">—</span>
+          </div>
+        </div>
+
+        <div class="stroop-card" id="stroopCard">
+          <div class="progress-rail rail-inside" aria-hidden="true">
+            <div class="progress-rail-fill" id="stroopTimeRail"></div>
+          </div>
+          <span class="stroop-cue" id="stroopCue">MATCH THE INK COLOR · HAND + VOICE</span>
+          <div class="stroop-word" id="stroopWord" aria-live="polite">BLUE</div>
+
+          <div class="dual-status-bar" id="dualStatusBar">
+            <div class="channel-pill" id="handChannelPill">
+              <span class="ch-dot"></span>
+              <span class="ch-name">Hand</span>
+              <span class="ch-state" id="handChannelState">Waiting</span>
+            </div>
+            <div class="channel-pill" id="voiceChannelPill">
+              <span class="ch-dot is-mic"></span>
+              <span class="ch-name">Voice</span>
+              <span class="ch-state" id="voiceChannelState">Listening…</span>
+            </div>
+          </div>
+          <div class="voice-heard" id="voiceHeardLine"></div>
+          <div class="grace-rail" id="graceRailWrap" hidden aria-hidden="true">
+            <div class="grace-rail-fill" id="graceRailFill"></div>
+          </div>
+        </div>
+
+        <div class="stroop-choices" id="stroopChoices" role="group" aria-label="Ink color choices">
+          <button type="button" class="stroop-btn" data-color="red" data-key="1">
+            <span class="keycap">1</span>
+            <span class="color-dot dot-red" aria-hidden="true"></span>
+            <span class="btn-label">Red</span>
+          </button>
+          <button type="button" class="stroop-btn" data-color="blue" data-key="2">
+            <span class="keycap">2</span>
+            <span class="color-dot dot-blue" aria-hidden="true"></span>
+            <span class="btn-label">Blue</span>
+          </button>
+          <button type="button" class="stroop-btn" data-color="green" data-key="3">
+            <span class="keycap">3</span>
+            <span class="color-dot dot-green" aria-hidden="true"></span>
+            <span class="btn-label">Green</span>
+          </button>
+          <button type="button" class="stroop-btn" data-color="yellow" data-key="4">
+            <span class="keycap">4</span>
+            <span class="color-dot dot-yellow" aria-hidden="true"></span>
+            <span class="btn-label">Yellow</span>
+          </button>
+        </div>
+
+        <p class="game-tip" id="stroopTip">
+          Click or press <kbd>1–4</kbd> AND say the ink color out loud · <kbd>Space</kbd> skips wait
+        </p>
+      </section>
+
+      <!-- 5. END SUMMARY -->
+      <section class="stage stage-end" id="stage-end" aria-label="Session summary">
+        <div class="end-streak-banner">
+          <span class="eyebrow" id="endRunEyebrow">WARMUP COMPLETE</span>
+          <div class="end-streak-row">
+            <span class="end-streak-num" id="endStreakNum">1</span>
+            <div class="end-streak-meta">
+              <strong>DAY STREAK</strong>
+              <span id="endStreakDelta">Saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-head">
+              <span class="stat-name">Schulte 5×5</span>
+              <span class="best-badge" id="endSchulteBadge" hidden>NEW BEST</span>
+            </div>
+            <div class="stat-main" id="endSchulteMain">—</div>
+            <div class="stat-sub" id="endSchulteSub">Best: —</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-head">
+              <span class="stat-name">Math Sprint</span>
+              <span class="best-badge" id="endMathBadge" hidden>NEW BEST</span>
+            </div>
+            <div class="stat-main" id="endMathMain">—</div>
+            <div class="stat-sub" id="endMathSub">Best: —</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-head">
+              <span class="stat-name">Stroop 60s</span>
+              <span class="best-badge" id="endStroopBadge" hidden>NEW BEST</span>
+            </div>
+            <div class="stat-main" id="endStroopMain">—</div>
+            <div class="stat-sub" id="endStroopSub">Best: —</div>
+          </article>
+        </div>
+
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="endHomeBtn">Back to Home</button>
+          <button type="button" class="btn-quiet" id="endGraphsBtn">View Graphs</button>
+          <button type="button" class="btn-quiet" id="endAgainBtn">Run Again</button>
+        </div>
+      </section>
+
+      <!-- 6. BOOSTER STAGE -->
+      <section class="stage stage-booster" id="stage-booster" aria-label="Side booster game">
+        <div id="boosterHost" class="booster-host"></div>
+        <button type="button" class="restart-link" id="boosterExitBtn">Exit to Home</button>
+      </section>
+
+      <!-- 7. BOOSTER RESULT -->
+      <section class="stage stage-booster-end" id="stage-booster-end" aria-label="Booster summary">
+        <span class="eyebrow" id="boosterEndEyebrow">SIDE BOOSTER COMPLETE</span>
+        <div class="trans-metric" id="boosterEndMetric">—</div>
+        <p class="trans-sub" id="boosterEndSub">—</p>
+        <div class="end-actions">
+          <button type="button" class="btn-primary" id="boosterEndHomeBtn">Home</button>
+          <button type="button" class="btn-quiet" id="boosterEndAgainBtn">Play Again</button>
+          <button type="button" class="btn-quiet" id="boosterEndGraphBtn">View Graph</button>
+        </div>
+      </section>
+
+      <!-- 8. GRAPHS VIEW -->
+      <section class="stage stage-graphs" id="stage-graphs" aria-label="Performance graphs">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow eyebrow-tight">PERFORMANCE</p>
+            <h2 class="panel-title">Progress Graphs</h2>
+          </div>
+          <button type="button" class="btn-quiet" id="graphsBackBtn">Done</button>
+        </div>
+
+        <div class="scope-switch" role="tablist" aria-label="Graph timeframe">
+          <button type="button" class="scope-tab is-active" data-scope="daily" role="tab" aria-selected="true">
+            Daily (1st Run)
+          </button>
+          <button type="button" class="scope-tab" data-scope="today" role="tab" aria-selected="false">
+            Today's Runs
+          </button>
+        </div>
+
+        <p class="scope-note" id="graphScopeNote">
+          Only your 1st run each day counts here. Extra runs are auto-pruned tomorrow.
+        </p>
+
+        <div class="game-pills" id="graphGamePills" role="group" aria-label="Select game">
+          <button type="button" class="game-pill is-active" data-game="schulte">Schulte</button>
+          <button type="button" class="game-pill" data-game="math">Math</button>
+          <button type="button" class="game-pill" data-game="stroop">Stroop (Hand/Voice)</button>
+          <span class="pill-divider" aria-hidden="true"></span>
+          <button type="button" class="game-pill" data-game="reaction">Reaction</button>
+          <button type="button" class="game-pill" data-game="chimp">Chimp</button>
+          <button type="button" class="game-pill" data-game="nback">N-Back</button>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-card-head">
+            <span class="chart-card-title" id="chartCardTitle">Schulte Table 5×5</span>
+            <span class="chart-card-sub" id="chartCardSub">Completion time (lower is better)</span>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-item">
+              <span class="kpi-label">LATEST</span>
+              <span class="kpi-val" id="kpiLatest">—</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">BEST</span>
+              <span class="kpi-val" id="kpiBest">—</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">AVERAGE</span>
+              <span class="kpi-val" id="kpiAvg">—</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">RUNS</span>
+              <span class="kpi-val" id="kpiCount">0</span>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <div class="chart-mount" id="chartMount"></div>
+            <div class="chart-tooltip" id="chartTooltip" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. SETTINGS VIEW -->
+      <section class="stage stage-settings" id="stage-settings" aria-label="Settings">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow eyebrow-tight">PREFERENCES</p>
+            <h2 class="panel-title">Settings</h2>
+          </div>
+          <button type="button" class="btn-quiet" id="settingsBackBtn">Done</button>
+        </div>
+
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Stroop Input Mode</strong>
+              <span>Train brain→hand and brain→mouth accuracy together or separately.</span>
+            </div>
+            <div class="seg-group" id="settingStroopMode">
+              <button type="button" class="seg-btn is-active" data-val="dual">Dual</button>
+              <button type="button" class="seg-btn" data-val="hand">Hand</button>
+              <button type="button" class="seg-btn" data-val="voice">Voice</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Voice Wait Grace</strong>
+              <span>How long Dual mode waits after one input before advancing.</span>
+            </div>
+            <div class="seg-group" id="settingVoiceGrace">
+              <button type="button" class="seg-btn" data-val="1200">1.2s</button>
+              <button type="button" class="seg-btn is-active" data-val="1800">1.8s</button>
+              <button type="button" class="seg-btn" data-val="2600">2.6s</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Microphone Check</strong>
+              <span id="micTestStatus">Uses browser Speech Recognition (best in Chrome/Edge on localhost).</span>
+            </div>
+            <button type="button" class="btn-quiet" id="testMicBtn">Test Mic</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Sound Effects</strong>
+              <span>Subtle audio feedback on hits, misses, and transitions.</span>
+            </div>
+            <button type="button" class="toggle-btn is-on" id="settingSoundToggle" role="switch" aria-checked="true">
+              On
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Account</strong>
+              <span id="accountSummary">Signed in with Google</span>
+            </div>
+            <button type="button" class="btn-quiet" id="signOutBtn">Sign out</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong>Your Data</strong>
+              <span>Download a backup of your saved progress or clear all records.</span>
+            </div>
+            <div class="fb-actions">
+              <button type="button" class="btn-quiet" id="exportDataBtn">Export JSON</button>
+              <button type="button" class="btn-danger-quiet" id="resetDataBtn">Reset</button>
+            </div>
+          </div>
+          <span class="fb-msg settings-data-msg" id="dataActionMsg"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/boosters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
