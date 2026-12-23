@@ -189,20 +189,32 @@ function runChimpBooster({ host, setTimer, sfx, onComplete }) {
   const bestEl = host.querySelector("#chBest");
   const strikesEl = host.querySelector("#chStrikes");
 
+  function getGridCols(numTiles) {
+    if (numTiles <= 12) return 4;
+    if (numTiles <= 20) return 5;
+    if (numTiles <= 28) return 6;
+    return Math.ceil(Math.sqrt(Math.ceil(numTiles * 1.25)));
+  }
+
   function renderBoard() {
     if (stopped) return;
     nextNum = 1;
     masked = false;
     levelEl.textContent = String(level);
     setTimer(`Lvl ${level}`, `${MAX_STRIKES - strikes} left`);
-    const cells = shuffle(Array.from({ length: 16 }, (_, i) => i));
+    const cols = getGridCols(level);
+    const totalCells = cols * cols;
+    grid.style.setProperty("--chimp-cols", String(cols));
+    grid.dataset.cols = String(cols);
+
+    const cells = shuffle(Array.from({ length: totalCells }, (_, i) => i));
     const placed = new Map();
     for (let n = 1; n <= level; n++) {
       placed.set(cells[n - 1], n);
     }
 
     grid.innerHTML = "";
-    for (let idx = 0; idx < 16; idx++) {
+    for (let idx = 0; idx < totalCells; idx++) {
       const val = placed.get(idx);
       const btn = document.createElement("button");
       btn.type = "button";
@@ -259,7 +271,7 @@ function runChimpBooster({ host, setTimer, sfx, onComplete }) {
         maxCleared = Math.max(maxCleared, level);
         roundsCleared += 1;
         bestEl.textContent = String(maxCleared);
-        level = Math.min(12, level + 1);
+        level += 1;
         timerId = setTimeout(renderBoard, 360);
       } else {
         nextNum += 1;
