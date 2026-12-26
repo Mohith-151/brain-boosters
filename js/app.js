@@ -122,6 +122,7 @@ const dom = {
   mathOperandB: $("mathOperandB"),
   mathInputSlot: $("mathInputSlot"),
   mathFeedback: $("mathFeedback"),
+  mathKeypad: $("mathKeypad"),
 
   stroopScore: $("stroopScore"),
   stroopHandAcc: $("stroopHandAcc"),
@@ -667,27 +668,41 @@ function submitMath(force = false) {
   }
 }
 
-function handleMathKey(e) {
+function processMathInput(key) {
   const st = session.math;
-  if (st.locked || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key >= "0" && e.key <= "9") {
-    e.preventDefault();
+  if (activeStage !== "math" || st.locked || !st.current) return;
+  if (key >= "0" && key <= "9") {
     if (st.entry.length < String(st.current.answer).length) {
-      st.entry += e.key;
+      st.entry += key;
       dom.mathInputSlot.textContent = st.entry;
       submitMath(false);
     }
-  } else if (e.key === "Backspace") {
-    e.preventDefault();
+  } else if (key === "Backspace") {
     if (st.entry.length) {
       st.entry = st.entry.slice(0, -1);
       dom.mathInputSlot.textContent = st.entry;
     }
-  } else if (e.key === "Enter") {
-    e.preventDefault();
+  } else if (key === "Enter") {
     submitMath(true);
   }
 }
+
+function handleMathKey(e) {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key >= "0" && e.key <= "9") || e.key === "Backspace" || e.key === "Enter") {
+    e.preventDefault();
+    processMathInput(e.key);
+  }
+}
+
+dom.mathKeypad.addEventListener("pointerdown", (e) => {
+  const btn = e.target.closest(".math-key");
+  if (!btn) return;
+  e.preventDefault();
+  btn.classList.add("is-pressed");
+  setTimeout(() => btn.classList.remove("is-pressed"), 110);
+  processMathInput(btn.dataset.key);
+});
 
 function finishMath() {
   const st = session.math;

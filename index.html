@@ -231,8 +231,26 @@
           <div class="math-feedback" id="mathFeedback" aria-live="polite"></div>
         </div>
 
-        <p class="game-tip">
-          Keyboard only: type digits <kbd>0–9</kbd> · <kbd>Backspace</kbd> to edit · auto-advances
+        <div class="math-keypad" id="mathKeypad" role="group" aria-label="Number keypad">
+          <button type="button" class="math-key" data-key="1">1</button>
+          <button type="button" class="math-key" data-key="2">2</button>
+          <button type="button" class="math-key" data-key="3">3</button>
+          <button type="button" class="math-key" data-key="4">4</button>
+          <button type="button" class="math-key" data-key="5">5</button>
+          <button type="button" class="math-key" data-key="6">6</button>
+          <button type="button" class="math-key" data-key="7">7</button>
+          <button type="button" class="math-key" data-key="8">8</button>
+          <button type="button" class="math-key" data-key="9">9</button>
+          <button type="button" class="math-key is-action" data-key="Backspace" aria-label="Backspace">⌫</button>
+          <button type="button" class="math-key" data-key="0">0</button>
+          <button type="button" class="math-key is-action is-submit" data-key="Enter" aria-label="Submit">↵</button>
+        </div>
+
+        <p class="game-tip math-tip-desktop">
+          Keyboard: type digits <kbd>0–9</kbd> · <kbd>Backspace</kbd> to edit · auto-advances
+        </p>
+        <p class="game-tip math-tip-mobile">
+          Tap digits to answer · auto-advances
         </p>
       </section>
 
